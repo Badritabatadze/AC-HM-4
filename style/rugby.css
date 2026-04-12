@@ -1,0 +1,178 @@
+body {
+  margin: 0;
+  background: #2e7d32;
+}
+
+/* FIELD */
+.field {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #4caf50;
+  overflow: hidden;
+}
+
+/* GRASS */
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 80px,
+    rgba(0,0,0,0.05) 80px,
+    rgba(0,0,0,0.05) 160px
+  );
+}
+
+/* TRY LINE */
+.try-line {
+  position: absolute;
+  right: 120px;
+  width: 5px;
+  height: 100%;
+  background: white;
+}
+
+/* IN GOAL */
+.in-goal {
+  position: absolute;
+  right: 0;
+  width: 120px;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+}
+
+/* TEXT */
+.try-text {
+  position: absolute;
+  right: 40px;
+  top: 40px;
+  font-size: 40px;
+  color: gold;
+  opacity: 0;
+  animation: showTry 0.8s ease 2.4s forwards;
+}
+
+/* PLAYER */
+.player {
+  position: absolute;
+  bottom: 20%;
+  transform: scale(1.8);
+}
+
+/* BODY PARTS */
+.head {
+  width: 16px;
+  height: 16px;
+  background: #f5c97a;
+  border-radius: 50%;
+}
+
+.body {
+  width: 12px;
+  height: 20px;
+  margin: auto;
+}
+
+.legs {
+  display: flex;
+  gap: 2px;
+}
+
+.leg {
+  width: 5px;
+  height: 14px;
+  background: black;
+}
+
+/* LEG ANIMATION */
+.left { animation: leg1 0.25s infinite alternate; }
+.right { animation: leg2 0.25s infinite alternate; }
+
+@keyframes leg1 {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+@keyframes leg2 {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(0); }
+}
+
+/* BALL */
+.ball {
+  position: absolute;
+  width: 18px;
+  height: 10px;
+  background: brown;
+  border-radius: 50%;
+  bottom: 25%;
+  left: 60px;
+  animation: ballMove 3s linear forwards;
+}
+
+/* RUNNER (🔥 FIXED DISTANCE HERE) */
+.p1 {
+  left: 60px;
+  animation: run1 3s linear forwards;
+}
+.p1 .body { background: orange; }
+
+/* CHASERS */
+.p2 {
+  left: 10px;
+  animation: run2 3s linear forwards;
+}
+.p2 .body { background: blue; }
+
+.p3 {
+  left: 20px;
+  bottom: 30%;
+  animation: run3 3s linear forwards;
+}
+.p3 .body { background: blue; }
+
+/* 🔥 FIX: go PAST the try line */
+@keyframes run1 {
+  0%   { left: 60px; bottom: 20%; }
+
+  /* run */
+  60%  { left: 78vw; bottom: 20%; }
+
+  /* cross line */
+  75%  { left: 88vw; bottom: 15%; transform: rotate(25deg) scale(1.8); }
+
+  /* dive into in-goal */
+  90%  { left: 95vw; bottom: 10%; transform: rotate(50deg) scale(1.8); }
+
+  /* finish */
+  100% { left: 98vw; bottom: 8%; transform: rotate(60deg) scale(1.8); }
+}
+
+/* BALL MATCHES */
+@keyframes ballMove {
+  0%   { left: 67px; bottom: 25%; }
+  60%  { left: 79vw; bottom: 25%; }
+  75%  { left: 89vw; bottom: 18%; }
+  90%  { left: 96vw; bottom: 12%; }
+  100% { left: 99vw; bottom: 10%; }
+}
+
+/* CHASERS */
+@keyframes run2 {
+  0% { left: 10px; }
+  100% { left: 75vw; }
+}
+
+@keyframes run3 {
+  0% { left: 20px; }
+  100% { left: 78vw; }
+}
+
+/* TRY TEXT */
+@keyframes showTry {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 1; }
+}
